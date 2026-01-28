@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-terminal-border;
+  }
+  
+  body {
+    @apply bg-terminal-bg text-terminal-text antialiased;
+    background-image: radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.03) 0%, transparent 50%);
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-terminal-bg-secondary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-terminal-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-terminal-green-dark;
+  }
+}
+
+@layer components {
+  /* Terminal-style section container */
+  .terminal-section {
+    @apply relative py-20 px-4 md:px-8;
+  }
+
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-terminal-bg-card/50 backdrop-blur-lg border border-terminal-border rounded-lg p-6 transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-terminal-green shadow-lg shadow-terminal-green/10 transform -translate-y-1;
+  }
+
+  /* Terminal-style heading */
+  .terminal-heading {
+    @apply font-mono text-terminal-green mb-2 flex items-center gap-2;
+  }
+
+  .terminal-heading::before {
+    content: ">";
+    @apply text-terminal-cyan;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-terminal-green to-terminal-cyan text-terminal-bg font-semibold rounded-md transition-all duration-300 hover:shadow-lg hover:shadow-terminal-green/30 hover:scale-105;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 border-2 border-terminal-green text-terminal-green font-semibold rounded-md transition-all duration-300 hover:bg-terminal-green hover:text-terminal-bg hover:shadow-lg hover:shadow-terminal-green/30;
+  }
+
+  /* Skill badge */
+  .skill-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-terminal-bg-card border border-terminal-green/30 rounded-full text-sm font-mono text-terminal-text transition-all duration-300 hover:border-terminal-green hover:shadow-md hover:shadow-terminal-green/20;
+  }
+
+  /* Terminal prompt animation */
+  @keyframes typing {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  .terminal-text {
+    @apply font-mono overflow-hidden whitespace-nowrap border-r-2 border-terminal-green;
+    animation: typing 3.5s steps(40) 1s 1 normal both, blink 1s step-end infinite;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-terminal-green via-terminal-cyan to-terminal-blue bg-clip-text text-transparent;
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(135deg, #00ff88, #00d9ff) 1;
+  }
+}
